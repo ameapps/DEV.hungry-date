@@ -5,7 +5,7 @@ import {
 } from '../types/hungry';
 
 export const HERO_IMAGE_URL =
-  '/src/assets/images/hero_dining_table_1795903607339.jpg';
+  `${import.meta.env.BASE_URL}src/assets/images/hero_dining_table_1795903607339.jpg`;
 
 export const INTEREST_CATEGORIES: Record<string, string[]> = {
   'Sport da TV': ['Calcio (TV)', 'Basket (TV)', 'Rugby (TV)', 'Formula 1', 'Tennis (TV)'],

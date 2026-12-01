@@ -1,6 +1,13 @@
 import { Venue } from '../types/hungry';
 
-export const VENUES_API_URL = '/api/venues.json';
+export const VENUES_API_URL = `${import.meta.env.BASE_URL}api/venues.json`;
+
+function resolveAssetUrl(url: string): string {
+  if (/^(https?:|data:|blob:)/.test(url)) {
+    return url;
+  }
+  return `${import.meta.env.BASE_URL}${url.replace(/^\/+/, '')}`;
+}
 
 export async function getVenuesHttp(): Promise<Venue[]> {
   const response = await fetch(VENUES_API_URL, {
@@ -21,5 +28,8 @@ export async function getVenuesHttp(): Promise<Venue[]> {
     throw new Error('Risposta API non valida: previsto un elenco di locali.');
   }
 
-  return data as Venue[];
+  return (data as Venue[]).map((venue) => ({
+    ...venue,
+    imageUrl: resolveAssetUrl(venue.imageUrl),
+  }));
 }
