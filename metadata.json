@@ -1,0 +1,6 @@
+{
+  "name": "Hungry Date & Hungry Business",
+  "description": "Piattaforma di social dining e business networking per pranzi e cene programmati con verifica sicurezza, mappa locali e affinità di interessi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
